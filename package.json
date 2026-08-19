@@ -1,0 +1,24 @@
+{
+  "name": "privox",
+  "version": "1.0.0",
+  "description": "Privacy-First Real-Time Prompt Sanitizer & Local Token Counter",
+  "main": "index.js",
+  "scripts": {
+    "build:content": "esbuild src/content.js --bundle --outfile=dist/content.bundle.js",
+    "build:background": "esbuild src/background.js --bundle --outfile=dist/background.bundle.js",
+    "build:offscreen": "esbuild src/offscreen.js --bundle --outfile=dist/offscreen.bundle.js",
+    "build": "npm run build:content && npm run build:background && npm run build:offscreen",
+    "package": "npm run build && node package_extension.js",
+    "watch": "npm run build -- --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.84",
+    "js-tiktoken": "^1.0.12"
+  },
+  "devDependencies": {
+    "esbuild": "^0.23.0"
+  }
+}

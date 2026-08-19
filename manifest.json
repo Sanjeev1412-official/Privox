@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Privox - On-Device AI Privacy Guard & Prompt Sanitizer",
+  "short_name": "Privox",
+  "version": "1.0.0",
+  "description": "Zero-telemetry on-device privacy guard. Detects & redacts PII, API keys, passwords, financial & health data before sending prompts.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://*.huggingface.co/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "background": {
+    "service_worker": "dist/background.bundle.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://*.deepseek.com/*"
+      ],
+      "css": ["src/styles.css"],
+      "js": ["dist/content.bundle.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+/* ==========================================================================
+   PRIVOX TACTICAL HARDWARE HUD (Physical Skeuomorphic & Neo-Brutalist Console)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+.privox-hud-container {
+  position: fixed;
+  z-index: 2147483640;
+  width: 320px;
+  background: linear-gradient(180deg, #1b1d24 0%, #111216 100%);
+  border: 1px solid #2e323e;
+  border-radius: 12px;
+  box-shadow: 
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 18px 45px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8);
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #e2e8f0;
+  overflow: hidden;
+  display: none;
+  transition: width 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+  animation: privox-hardware-boot 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  user-select: none;
+}
+
+@keyframes privox-hardware-boot {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.privox-hud-container.is-dragging {
+  cursor: grabbing !important;
+  box-shadow: 
+    0 0 0 2px #38bdf8,
+    0 24px 60px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transform: scale(1.02);
+  transition: none !important;
+}
+
+.privox-hud-container.privox-warning {
+  border-color: #ef4444;
+  box-shadow: 
+    0 0 0 1px #ef4444,
+    0 18px 50px rgba(239, 68, 68, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 0 20px rgba(239, 68, 68, 0.1);
+}
+
+/* --- Collapsed / Contracted State --- */
+.privox-hud-container.privox-collapsed {
+  width: 270px;
+}
+
+.privox-hud-container.privox-collapsed .privox-body {
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.privox-hud-container.privox-collapsed .privox-rivet-bl,
+.privox-hud-container.privox-collapsed .privox-rivet-br {
+  display: none;
+}
+
+/* --- Tactile Rivets / Screws in Chassis Corners --- */
+.privox-rivet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #525866 30%, #20232a 100%);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.15);
+  z-index: 10;
+  pointer-events: none;
+}
+.privox-rivet-tl { top: 6px; left: 6px; }
+.privox-rivet-tr { top: 6px; right: 6px; }
+.privox-rivet-bl { bottom: 6px; left: 6px; }
+.privox-rivet-br { bottom: 6px; right: 6px; }
+
+/* --- Machined Header & Drag Handle --- */
+.privox-header {
+  background: linear-gradient(180deg, #262933 0%, #191b22 100%);
+  padding: 9px 12px;
+  border-bottom: 1px solid #0d0e11;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 1px 0 #2e323e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: grab;
+}
+
+.privox-header:active {
+  cursor: grabbing;
+}
+
+.privox-header-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
+/* Metallic Knurled Grip Texture */
+.privox-knurl-handle {
+  display: flex;
+  gap: 2px;
+  padding: 2px 3px;
+  background: #111216;
+  border: 1px solid #2d313b;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+}
+
+.privox-knurl-bar {
+  width: 2px;
+  height: 9px;
+  background: #474f5e;
+  border-radius: 1px;
+}
+
+.privox-chassis-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #94a3b8;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.privox-chassis-label span {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+/* Status Pill in Header (Visible when collapsed) */
+.privox-header-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #111318;
+  border: 1px solid #2d3342;
+  color: #38bdf8;
+  letter-spacing: 0.4px;
+  display: none;
+}
+
+.privox-hud-container.privox-collapsed .privox-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.privox-header-badge.badge-threat {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #f87171;
+}
+
+.privox-header-badge.badge-clear {
+  background: rgba(74, 222, 128, 0.15);
+  border-color: #4ade80;
+  color: #4ade80;
+}
+
+/* Status Indicator LED */
+.privox-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981, inset 0 1px 1px #fff;
+  display: inline-block;
+}
+
+.privox-hud-container.privox-warning .privox-led {
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444, inset 0 1px 1px #fff;
+  animation: privox-led-alarm 0.8s infinite alternate;
+}
+
+@keyframes privox-led-alarm {
+  0% { opacity: 0.4; filter: brightness(0.7); }
+  100% { opacity: 1; filter: brightness(1.4); }
+}
+
+.privox-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.privox-header-btn {
+  background: linear-gradient(180deg, #2b2e38 0%, #1a1c24 100%);
+  border: 1px solid #3c4250;
+  color: #94a3b8;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.15s;
+}
+
+.privox-header-btn:hover {
+  background: #38bdf8;
+  border-color: #0284c7;
+  color: #000;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+
+.privox-header-btn.btn-close:hover {
+  background: #ef4444;
+  border-color: #dc2626;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+.privox-header-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+}
+
+/* --- Chassis Body --- */
+.privox-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Recessed CRT/LCD Telemetry Screen --- */
+.privox-telemetry-screen {
+  background: #090a0d;
+  border: 1px solid #1f232c;
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-shadow: 
+    inset 0 2px 6px rgba(0, 0, 0, 0.95),
+    inset 0 0 15px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+  font-family: 'JetBrains Mono', monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.privox-telemetry-screen::before {
+  content: " ";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+  background-size: 100% 3px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.privox-screen-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.privox-screen-row:last-child {
+  margin-bottom: 0;
+}
+
+.privox-screen-label {
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.privox-screen-val {
+  font-size: 12px;
+  font-weight: 800;
+  color: #38bdf8;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+.privox-buffer-track {
+  width: 100%;
+  height: 4px;
+  background: #171920;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+  border: 1px solid #232733;
+}
+
+.privox-buffer-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 6px #38bdf8;
+}
+
+/* --- Tactical Push Buttons --- */
+.privox-tactical-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.1s ease;
+  position: relative;
+}
+
+/* Scan / Analyze Actuator Button */
+.privox-btn-actuator {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%);
+  border-color: #3b82f6 #1d4ed8 #172554 #3b82f6;
+  color: #ffffff;
+  box-shadow: 
+    0 3px 0 #172554,
+    0 4px 10px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.privox-btn-actuator:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+  box-shadow: 
+    0 3px 0 #172554,
+    0 6px 16px rgba(37, 99, 235, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+.privox-btn-actuator:active {
+  transform: translateY(2px);
+  box-shadow: 
+    0 1px 0 #172554,
+    0 2px 4px rgba(0,0,0,0.4),
+    inset 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* Purge / Redact Hazard Button (Striped Safety Edge) */
+.privox-btn-hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    #dc2626,
+    #dc2626 8px,
+    #b91c1c 8px,
+    #b91c1c 16px
+  );
+  border-color: #ef4444 #991b1b #7f1d1d #ef4444;
+  color: #ffffff;
+  box-shadow: 
+    0 3px 0 #7f1d1d,
+    0 4px 12px rgba(220, 38, 38, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+.privox-btn-hazard:hover {
+  filter: brightness(1.15);
+  box-shadow: 
+    0 3px 0 #7f1d1d,
+    0 6px 18px rgba(220, 38, 38, 0.6),
+    inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+.privox-btn-hazard:active {
+  transform: translateY(2px);
+  box-shadow: 
+    0 1px 0 #7f1d1d,
+    0 2px 4px rgba(0,0,0,0.5),
+    inset 0 1px 3px rgba(0,0,0,0.8);
+}
+
+/* --- Hazard Classification Feed & Stamped Tags --- */
+.privox-alerts {
+  background: #0d0f14;
+  border: 1px solid #232733;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+  display: none;
+}
+
+.privox-alerts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #2d3342;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.privox-alerts-count {
+  font-size: 11px;
+  font-weight: 800;
+  color: #f87171;
+  letter-spacing: 0.5px;
+}
+
+.privox-alerts-summary {
+  font-size: 9px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.privox-alerts-list {
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.privox-alerts-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.privox-alerts-list::-webkit-scrollbar-track {
+  background: #11131a;
+}
+
+.privox-alerts-list::-webkit-scrollbar-thumb {
+  background: #33394a;
+  border-radius: 2px;
+}
+
+/* Physical Embossed Security Card */
+.privox-alert-item-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, #181a22 0%, #13141b 100%);
+  border: 1px solid #2b303e;
+  border-left: 3px solid #38bdf8;
+  border-radius: 4px;
+  padding: 6px 8px;
+  gap: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.privox-alert-item-container[data-category="CREDENTIALS"] {
+  border-left-color: #ef4444;
+}
+.privox-alert-item-container[data-category="PII"] {
+  border-left-color: #c084fc;
+}
+.privox-alert-item-container[data-category="FINANCIAL"] {
+  border-left-color: #fbbf24;
+}
+.privox-alert-item-container[data-category="INFRASTRUCTURE"] {
+  border-left-color: #38bdf8;
+}
+.privox-alert-item-container[data-category="HEALTH"] {
+  border-left-color: #34d399;
+}
+.privox-alert-item-container[data-category="CONFIDENTIAL"] {
+  border-left-color: #fb923c;
+}
+
+.privox-alert-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.privox-alert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 3px;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: #1f2430;
+  border: 1px solid #333b4e;
+  color: #94a3b8;
+}
+
+.privox-alert-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #f1f5f9;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 165px;
+  background: #090a0e;
+  padding: 2px 5px;
+  border-radius: 3px;
+  border: 1px solid #1a1d27;
+}
+
+.privox-alert-item-actions {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.privox-micro-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #2a2e3a 0%, #1a1c24 100%);
+  border: 1px solid #3d4456;
+  color: #cbd5e1;
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.1s;
+}
+
+.privox-micro-btn:hover {
+  background: #333948;
+  color: #fff;
+  border-color: #4f586f;
+}
+
+.privox-micro-btn.btn-view:hover {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #fff;
+}
+
+.privox-micro-btn.btn-purge:hover {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #fff;
+}
+
+.privox-micro-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+}
+
+.privox-secure-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #4ade80;
+  font-weight: 700;
+  padding: 6px 4px;
+}

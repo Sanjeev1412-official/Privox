@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+package-lock.json.bak
+
+# Build outputs & Web Store Zip Archives
+privox-webstore.zip
+.cws_build/
+*.zip
+
+# Temporary development & scratch test scripts
+test.js
+test2.js
+test3.js
+test3.bundle.js
+test_regex.js
+test_regex2.js
+scratch/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# IDE & Editor Directories
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
