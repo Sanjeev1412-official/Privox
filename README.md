@@ -105,7 +105,7 @@ Privox uses a hybrid, two-tier processing architecture for speed and intelligenc
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/privox.git
+   git clone https://github.com/Sanjeev1412-official/privox.git
    cd privox
    ```
 2. Install dependencies:
